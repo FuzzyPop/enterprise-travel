@@ -1,0 +1,8 @@
+.git
+.gitignore
+data
+test/tmp
+test/tmp-agent
+test/screens
+node_modules
+*.log

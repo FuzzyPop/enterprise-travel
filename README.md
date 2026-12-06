@@ -4,6 +4,7 @@
 
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A518-3c873a?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-2f6df6)](#为什么是零依赖)
+[![Test](https://github.com/FuzzyPop/enterprise-travel/actions/workflows/test.yml/badge.svg)](https://github.com/FuzzyPop/enterprise-travel/actions/workflows/test.yml)
 [![Tests](https://img.shields.io/badge/tests-179%20passed-0f9d58)](#测试)
 [![Version](https://img.shields.io/badge/version-1.3.0-6b46c1)](#版本)
 
@@ -98,6 +99,37 @@ node server.js
 | 差旅助手 | 一句话建单 · 确认卡 |
 | --- | --- |
 | ![助手](./test/screens/13-agent-page.png) | ![确认](./test/screens/14-agent-confirm.png) |
+
+## 部署
+
+### Docker（推荐）
+
+```bash
+docker build -t enterprise-travel .
+docker run -d --name travel -p 8787:8787 -v travel-data:/app/data enterprise-travel
+```
+
+打开 <http://127.0.0.1:8787>。`/app/data` 建议挂载卷，否则容器重建会丢数据。
+
+### 环境变量
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `HOST` | `127.0.0.1` | 容器/云主机部署时设为 `0.0.0.0` |
+| `PORT` | `8787` | 监听端口 |
+| `DATA_FILE` | `<项目>/data/db.json` | 主数据文件 |
+| `ATTACHMENTS_DIR` | `<DATA_FILE 目录>/attachments` | 附件目录 |
+| `AGENT_DIR` | `<DATA_FILE 目录>/agent` | 助手会话目录 |
+| `LOG_REQUESTS` | `1` | 设为 `0` 关闭访问日志 |
+
+### 免费云主机
+
+Render / Railway / Fly.io 都能直接跑 Docker：
+
+1. 新建 Web Service，选择本仓库；
+2. 运行环境选 Docker（会自动使用根目录 `Dockerfile`）；
+3. 环境变量加 `HOST=0.0.0.0`（端口用平台注入的 `PORT`）；
+4. 注意免费实例磁盘是临时的，重启后数据回到演示数据；要持久化请挂载卷或换 SQLite。
 
 ## 架构
 
