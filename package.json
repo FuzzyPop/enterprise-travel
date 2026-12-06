@@ -1,0 +1,16 @@
+{
+  "name": "enterprise-travel",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "差旅通 · 企业差旅申请与审批系统（零依赖 Node.js）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/smoke.mjs && node test/agent.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

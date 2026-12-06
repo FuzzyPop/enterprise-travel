@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>差旅助手 · 差旅通</title>
+    <meta name="description" content="用一句话完成出差申请、查询与自助操作" />
+    <link rel="stylesheet" href="/agent/app.css" />
+  </head>
+  <body>
+    <div class="agent-shell" id="agent-shell" hidden>
+      <aside class="rail" id="rail" aria-label="会话列表">
+        <div class="rail-head">
+          <a class="rail-brand" href="/agent">
+            <span class="rail-mark">差</span>
+            <span>差旅助手</span>
+          </a>
+          <button class="rail-new" id="new-thread" type="button" title="新对话" aria-label="新对话">＋</button>
+        </div>
+
+        <p class="rail-label">最近对话</p>
+        <nav class="thread-list" id="thread-list" aria-label="历史会话"></nav>
+
+        <div class="rail-foot">
+          <a class="rail-link" href="/" target="_blank" rel="noopener">
+            <span>打开差旅系统</span><span class="rail-link-arrow">↗</span>
+          </a>
+          <div class="rail-user">
+            <span class="rail-avatar" id="user-avatar">—</span>
+            <div class="rail-user-meta">
+              <strong id="user-name">—</strong>
+              <small id="user-dept">—</small>
+            </div>
+            <button class="rail-logout" id="logout" type="button">退出</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="rail-mask" id="rail-mask" hidden></div>
+
+      <main class="chat">
+        <header class="chat-head">
+          <button class="rail-toggle" id="rail-toggle" type="button" aria-label="打开会话列表">☰</button>
+          <div class="chat-title">
+            <h1 id="thread-title" title="点击重命名">差旅助手</h1>
+            <p id="thread-sub">说人话，我来办事 · 写操作先给你看</p>
+          </div>
+          <span class="engine-tag">规则引擎</span>
+        </header>
+
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-inner" id="chat-inner"></div>
+        </div>
+
+        <form class="composer" id="composer" novalidate>
+          <div class="composer-box">
+            <textarea
+              id="composer-input"
+              rows="1"
+              maxlength="500"
+              placeholder="例如：下周三去上海见客户，三天，预算三千"
+              aria-label="输入消息"
+            ></textarea>
+            <button class="send" id="send" type="submit" aria-label="发送">发送</button>
+          </div>
+          <p class="composer-hint">Enter 发送 · Shift + Enter 换行 · 确认卡 10 分钟内有效</p>
+        </form>
+      </main>
+    </div>
+
+    <div class="login" id="login-view" hidden>
+      <div class="login-card">
+        <div class="login-brand">
+          <span class="rail-mark">差</span>
+          <div>
+            <strong>差旅助手</strong>
+            <small>独立入口 · 与差旅系统同一套账号</small>
+          </div>
+        </div>
+        <form id="login-form" novalidate>
+          <label class="login-field">
+            <span>账号</span>
+            <input id="login-username" autocomplete="username" placeholder="如 zhangsan" />
+          </label>
+          <label class="login-field">
+            <span>密码</span>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="请输入密码" />
+          </label>
+          <p class="login-error" id="login-error" hidden></p>
+          <button class="login-submit" id="login-submit" type="submit">登录</button>
+        </form>
+        <p class="login-foot">
+          演示账号：<code>zhangsan / 123456</code>、<code>manager / manager123</code>、<code>admin / admin123</code>
+        </p>
+      </div>
+    </div>
+
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+    <script type="module" src="/agent/app.js"></script>
+  </body>
+</html>

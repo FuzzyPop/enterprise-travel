@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>差旅通 · 企业差旅申请与审批系统</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- 登录页 -->
+    <div id="login-view" class="login-view">
+      <section class="login-brand">
+        <div class="brand-row">
+          <span class="brand-mark">差</span>
+          <span class="brand-name">差旅通</span>
+        </div>
+        <h1>把出差申请<br />从微信里搬进系统</h1>
+        <p class="brand-sub">企业差旅申请与审批系统 · V1.0</p>
+        <ul class="brand-points">
+          <li>在线提交，字段结构化，审批人不用再追问</li>
+          <li>一单一链，谁在批、批到哪一步，一目了然</li>
+          <li>行程单、邀请函随申请上传，审批有据可依</li>
+          <li>说一句话就能建单，预览确认后才提交</li>
+          <li>一键导出 CSV，月底对账不用手抄</li>
+        </ul>
+      </section>
+
+      <section class="login-panel">
+        <form id="login-form" class="card login-card" autocomplete="on" novalidate>
+          <h2>登录</h2>
+          <p class="muted small">使用企业账号登录差旅系统</p>
+
+          <label class="field">
+            <span>账号</span>
+            <input id="login-username" name="username" type="text" placeholder="如 zhangsan" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="login-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+          </label>
+
+          <p id="login-error" class="form-error" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" id="login-submit">登 录</button>
+
+          <div class="demo-block">
+            <p class="muted small">演示账号（点击自动填入）</p>
+            <div class="demo-grid" id="demo-accounts"></div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 应用 -->
+    <div id="app-view" class="app-shell" hidden>
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark small">差</span>
+          <span class="brand-name">差旅通</span>
+        </div>
+        <nav id="nav" class="nav" aria-label="主导航"></nav>
+        <div class="sidebar-footer">
+          <div class="me">
+            <div class="avatar" id="me-avatar">—</div>
+            <div class="me-info">
+              <div class="me-name" id="me-name">—</div>
+              <div class="me-role" id="me-role">—</div>
+            </div>
+          </div>
+          <a class="sidebar-agent" href="/agent" target="_blank" rel="noopener">
+            <span>差旅助手</span>
+            <span class="sidebar-agent-arrow">↗</span>
+          </a>
+          <button class="btn btn-dark btn-block" id="logout-btn" type="button">退出登录</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h1 id="page-title">工作台</h1>
+            <p id="page-sub" class="muted small"></p>
+          </div>
+          <div class="topbar-right">
+            <div class="topbar-actions" id="topbar-actions"></div>
+            <button class="btn btn-sm btn-ghost mobile-only" id="logout-btn-mobile" type="button">退出登录</button>
+          </div>
+        </header>
+        <section id="content" class="content" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
